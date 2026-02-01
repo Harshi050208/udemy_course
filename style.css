@@ -1,0 +1,35 @@
+body {
+    font-family: Arial;
+    background: #f4f6f8;
+    padding: 20px;
+    text-align: center;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    margin: 20px auto;
+    width: 250px;
+    border-radius: 8px;
+}
+
+select, input, button {
+    padding: 10px;
+    margin: 8px;
+    width: 250px;
+}
+
+button, .btn {
+    background: #007BFF;
+    color: white;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    padding: 10px 15px;
+    display: inline-block;
+}
+
+canvas {
+    max-width: 900px;
+    margin: 40px auto;
+}

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Udemy Course Analytics</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<h1>📊 Udemy Course Analytics Dashboard</h1>
+
+<div class="card">
+    <h2>Total Courses</h2>
+    <p>{{ total_courses }}</p>
+</div>
+
+<form method="get">
+    <select name="category" onchange="this.form.submit()">
+        <option value="">All Categories</option>
+        {% for cat in categories %}
+            <option value="{{ cat }}" {% if cat == selected_category %}selected{% endif %}>
+                {{ cat }}
+            </option>
+        {% endfor %}
+    </select>
+</form>
+
+<canvas id="chart"></canvas>
+
+<script>
+const labels = {{ titles | safe }};
+const data = {{ subscribers | safe }};
+
+new Chart(document.getElementById("chart"), {
+    type: "bar",
+    data: {
+        labels: labels,
+        datasets: [{
+            label: "Subscribers",
+            data: data,
+            backgroundColor: "#007BFF"
+        }]
+    }
+});
+</script>
+
+<a href="/predict" class="btn">🔮 Predict Course Success</a>
+
+</body>
+</html>
